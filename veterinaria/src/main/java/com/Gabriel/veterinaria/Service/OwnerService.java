@@ -24,6 +24,13 @@ public class OwnerService {
     }
 
     public OwnerModel save(OwnerModel owner){
+
+        boolean cpfJaExiste = ownerRepository.existsByCpf(owner.getCpf());
+
+        if (cpfJaExiste){
+            throw new RuntimeException("CPF já cadastrado");
+        }
+
         return ownerRepository.save(owner);
     }
 
